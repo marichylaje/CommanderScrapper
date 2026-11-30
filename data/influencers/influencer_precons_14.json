@@ -786,6 +786,10 @@
         "count": 1
       },
       {
+        "name": "Boseiju, Who Endures (NEO) 266 *F*",
+        "count": 1
+      },
+      {
         "name": "Bountiful Promenade (CLB) 601 *F*",
         "count": 1
       },
@@ -811,10 +815,6 @@
       },
       {
         "name": "Clever Concealment (ONC) 43",
-        "count": 1
-      },
-      {
-        "name": "Crashing Footfalls (SPG) 25",
         "count": 1
       },
       {
@@ -979,7 +979,7 @@
       },
       {
         "name": "Plains (ODY) 333 *F*",
-        "count": 11
+        "count": 10
       },
       {
         "name": "Reconnaissance (EXO) 17",
@@ -1079,6 +1079,10 @@
       },
       {
         "name": "Windswept Heath (MH3) 466",
+        "count": 1
+      },
+      {
+        "name": "Wooded Foothills (MH3) 467",
         "count": 1
       }
     ],
