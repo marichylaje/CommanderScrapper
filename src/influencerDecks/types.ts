@@ -18,6 +18,10 @@ export type CommanderRef = { name: string } & CardPrinting;
 export const DESCRIPTION_LANGS = ['en', 'es', 'it', 'de', 'ja', 'pt', 'fr'] as const;
 export type DeckDescription = Record<(typeof DESCRIPTION_LANGS)[number], string>;
 
+// Commander bracket on the app's 1-5 scale in steps of 0.5
+export const isValidBracketRating = (value: unknown): value is number =>
+  typeof value === 'number' && value >= 1 && value <= 5 && Number.isInteger(value * 2);
+
 export type InfluencerDeck = {
   name: string;
   commander: string;
@@ -25,6 +29,8 @@ export type InfluencerDeck = {
   influencerName: string;
   socialNetworks: { instagram: string | null; tiktok: string | null; youtube: string | null }[];
   deckDescription: DeckDescription;
+  // not calculated by this pipeline yet: absent/null until a bracket is assigned, then kept across syncs
+  bracketRating?: number | null;
   cards: Card[];
   // optional only for decks generated before sideboards were supported
   sideboard?: Card[];

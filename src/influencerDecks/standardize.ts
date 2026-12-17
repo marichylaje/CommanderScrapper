@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { CardPrinting, DeckDescription, InfluencerDeck } from './types.js';
+import { isValidBracketRating, type CardPrinting, type DeckDescription, type InfluencerDeck } from './types.js';
 
 // Deck shape consumed by the frontend (same as the former influencer_precons.json)
 export type FrontendDeck = {
@@ -10,6 +10,8 @@ export type FrontendDeck = {
   influencerName: string;
   socialNetworks: InfluencerDeck['socialNetworks'];
   deckDescription: DeckDescription;
+  // only present once a bracket was assigned to the deck
+  bracketRating?: number;
   cards: { name: string; count: number }[];
   sideboard: { name: string; count: number }[];
 };
@@ -46,6 +48,7 @@ export function standardizeDeck(deck: InfluencerDeck): FrontendDeck {
     influencerName: deck.influencerName,
     socialNetworks: deck.socialNetworks,
     deckDescription: deck.deckDescription,
+    ...(isValidBracketRating(deck.bracketRating) ? { bracketRating: deck.bracketRating } : {}),
     // MODIFICADO: Llamamos a formatCardLine sin pasarle c.count para que no incluya el número al principio del nombre
     cards: deck.cards.map((c) => ({ name: formatCardLine(c), count: c.count })),
     sideboard: (deck.sideboard ?? []).map((c) => ({ name: formatCardLine(c), count: c.count })),

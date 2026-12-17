@@ -24,6 +24,15 @@ Cada deck ahora trae, además de `cards`, una clave hermana **`sideboard`** con 
 }
 ```
 
+## Bracket (opcional): `bracketRating`
+
+Clave opcional en cada deck: el **Commander Bracket** en la escala de la app, de 1 a 5 en pasos de 0.5 (`1`, `1.5` … `5`).
+
+- Hoy el pipeline **no lo calcula**: los decks publicados no traen la clave. Leer con `deck.bracketRating ?? null`.
+- `standardizeDeck` solo la incluye si es válida; un valor ausente, `null` o fuera de escala se omite.
+- Se conserva al volver a sincronizar el deck desde su web de origen (`syncInfluencerDecks`), así que se puede rellenar en `influencer_precons_all.json` y se propagará al estandarizar y dividir.
+- La app ya la lee (`InfluencerPrecon.bracketRating`): la muestra en el chip del deck y, al importarlo, la aplica como bracket manual.
+
 ## Reglas de `sideboard`
 
 - Es **siempre un array** con el mismo formato que `cards` (`{ name, count }`). Si el deck no tiene banquillo viene vacío: `[]`.

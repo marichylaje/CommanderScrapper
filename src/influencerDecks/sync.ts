@@ -5,6 +5,7 @@ import { ALL_TABS, normalizeHandle, readSheetRows } from './sheet.js';
 import { sleep } from './utils.js';
 import {
   DESCRIPTION_LANGS,
+  isValidBracketRating,
   type DeckDescription,
   type InfluencerDeck,
   type Platform,
@@ -158,6 +159,8 @@ export async function syncInfluencerDecks(options: SyncOptions): Promise<SyncRep
           influencerName: row.influencerName,
           socialNetworks: row.socialNetworks,
           deckDescription: reusable ?? emptyDescription(),
+          // a bracket assigned to a deck survives re-syncing it from its source site
+          ...(isValidBracketRating(previous?.bracketRating) ? { bracketRating: previous.bracketRating } : {}),
           cards,
           sideboard: fetched.sideboard,
           source: {
