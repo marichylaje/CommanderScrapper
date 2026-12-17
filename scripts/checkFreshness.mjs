@@ -30,15 +30,34 @@ function setOutput(name, value) {
 
 const SCRYFALL_USER_AGENT = 'CommanderScrapper/1.0 (MTG Commander Deck Builder app; contact via GitHub)';
 
-async function fetchJson(url, opts = {}) {
+async function fetchJson(url, opts = {}, maxAttempts = 6) {
   const { headers: extraHeaders, ...restOpts } = opts;
-  const res = await fetch(url, {
-    signal: AbortSignal.timeout(30_000),
-    headers: { 'User-Agent': SCRYFALL_USER_AGENT, ...extraHeaders },
-    ...restOpts,
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
-  return res.json();
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let retryAfterMs = 0;
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(30_000),
+        headers: { 'User-Agent': SCRYFALL_USER_AGENT, Accept: 'application/json', ...extraHeaders },
+        ...restOpts,
+      });
+      if (!res.ok) {
+        const retryAfter = Number(res.headers.get('retry-after'));
+        if (Number.isFinite(retryAfter) && retryAfter > 0) retryAfterMs = retryAfter * 1_000;
+        throw new Error(`HTTP ${res.status} fetching ${url}`);
+      }
+      return await res.json();
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        // Scryfall 503s are usually transient: back off exponentially (5s, 10s, 20s, ... capped at 60s).
+        const delay = Math.min(60_000, Math.max(retryAfterMs, 5_000 * 2 ** (attempt - 1)));
+        console.log(`   ⚠️  Attempt ${attempt}/${maxAttempts} failed (${err.message}) — retrying in ${delay / 1000}s`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+    }
+  }
+  throw lastError;
 }
 
 async function fetchIndexHeader(url) {
@@ -72,7 +91,15 @@ async function main() {
   }
 
   console.log('🔍 Fetching Scryfall bulk-data metadata…');
-  const scryfall = await fetchJson(SCRYFALL_BULK_META);
+  let scryfall;
+  try {
+    scryfall = await fetchJson(SCRYFALL_BULK_META);
+  } catch (err) {
+    // A rebuild needs Scryfall too, so skip this run instead of failing the schedule.
+    console.log(`::warning::Scryfall unavailable (${err.message}) — skipping this run`);
+    setOutput('needs_update', 'false');
+    return;
+  }
   const scryfallUpdatedAt = scryfall.updated_at;
   console.log(`   Scryfall updated_at:   ${scryfallUpdatedAt}`);
 

@@ -35,19 +35,28 @@ function writeJson(filePath: string, data: unknown): void {
 }
 
 async function fetchScryfallMetadata(): Promise<ScryfallMeta> {
+  const maxAttempts = 6;
   let lastError: unknown;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let retryAfterMs = 0;
     try {
       const res = await fetch(BULK_META_URL, {
         headers: SCRYFALL_HEADERS,
         signal: AbortSignal.timeout(30_000),
       });
-      if (!res.ok) throw new Error(`❌ Error al obtener metadata de Scryfall (HTTP ${res.status}).`);
+      if (!res.ok) {
+        const retryAfter = Number(res.headers.get('retry-after'));
+        if (Number.isFinite(retryAfter) && retryAfter > 0) retryAfterMs = retryAfter * 1_000;
+        throw new Error(`❌ Error al obtener metadata de Scryfall (HTTP ${res.status}).`);
+      }
       return (await res.json()) as ScryfallMeta;
     } catch (error) {
       lastError = error;
-      if (attempt < 3) {
-        await new Promise((resolve) => setTimeout(resolve, attempt * 2_000));
+      if (attempt < maxAttempts) {
+        // Scryfall 503s are usually transient: back off exponentially (10s, 20s, 40s, ... capped at 60s).
+        const delay = Math.min(60_000, Math.max(retryAfterMs, 5_000 * 2 ** (attempt - 1)));
+        console.warn(`⚠️ Intento ${attempt}/${maxAttempts} fallido; reintentando en ${delay / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
       }
     }
   }
