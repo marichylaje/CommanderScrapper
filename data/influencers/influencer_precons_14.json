@@ -370,10 +370,6 @@
         "count": 1
       },
       {
-        "name": "Ancient Tomb (V12) 1 *F*",
-        "count": 1
-      },
-      {
         "name": "Animate Dead (LEB) 93",
         "count": 1
       },
@@ -622,10 +618,6 @@
         "count": 1
       },
       {
-        "name": "Patriarch's Bidding (ONS) 161 *F*",
-        "count": 1
-      },
-      {
         "name": "Pattern of Rebirth (UDS) 115 *F*",
         "count": 1
       },
@@ -698,6 +690,10 @@
         "count": 1
       },
       {
+        "name": "Urza's Cave (MH3) 234 *F*",
+        "count": 1
+      },
+      {
         "name": "Urza's Incubator (UDS) 142 *F*",
         "count": 1
       },
@@ -762,11 +758,11 @@
         "count": 1
       },
       {
-        "name": "Ashnod's Altar (ATQ) 38",
+        "name": "Aura Mutation (INV) 232 *F*",
         "count": 1
       },
       {
-        "name": "Aura Mutation (INV) 232 *F*",
+        "name": "Aura of Silence (WTH) 7",
         "count": 1
       },
       {
@@ -774,11 +770,11 @@
         "count": 1
       },
       {
-        "name": "Bala Ged Recovery // Bala Ged Sanctuary (ZNR) 180 *F*",
+        "name": "Awakening (STH) 101",
         "count": 1
       },
       {
-        "name": "Beast Within (SLD) 323",
+        "name": "Bala Ged Recovery // Bala Ged Sanctuary (ZNR) 180 *F*",
         "count": 1
       },
       {
@@ -787,10 +783,6 @@
       },
       {
         "name": "Bountiful Promenade (CLB) 601 *F*",
-        "count": 1
-      },
-      {
-        "name": "Branchloft Pathway // Boulderloft Pathway (ZNR) 258 *F*",
         "count": 1
       },
       {
@@ -818,6 +810,10 @@
         "count": 1
       },
       {
+        "name": "Cryptolith Rite (SOI) 200 *F*",
+        "count": 1
+      },
+      {
         "name": "Dollmaker's Shop // Porcelain Gallery (DSK) 4 *F*",
         "count": 1
       },
@@ -834,6 +830,10 @@
         "count": 1
       },
       {
+        "name": "Enlightened Tutor (DMR) 263 *F*",
+        "count": 1
+      },
+      {
         "name": "Everybody Lives! (WHO) 338 *F*",
         "count": 1
       },
@@ -846,10 +846,6 @@
         "count": 1
       },
       {
-        "name": "Flare of Cultivation (MH3) 338 *F*",
-        "count": 1
-      },
-      {
         "name": "Flare of Fortitude (MH3) 321",
         "count": 1
       },
@@ -858,19 +854,11 @@
         "count": 6
       },
       {
-        "name": "Fresh Meat (NPH) 109 *F*",
-        "count": 1
-      },
-      {
         "name": "Gaea's Cradle (USG) 321",
         "count": 1
       },
       {
         "name": "Galadhrim Ambush (LTC) 440 *F*",
-        "count": 1
-      },
-      {
-        "name": "Generous Gift (CMM) 624 *F*",
         "count": 1
       },
       {
@@ -883,10 +871,6 @@
       },
       {
         "name": "Hushwood Verge (DSK) 332 *F*",
-        "count": 1
-      },
-      {
-        "name": "Kabira Takedown // Kabira Plateau (ZNR) 19 *F*",
         "count": 1
       },
       {
@@ -934,10 +918,6 @@
         "count": 1
       },
       {
-        "name": "Nature's Lore (DMR) 346 *F*",
-        "count": 1
-      },
-      {
         "name": "Overgrown Farmland (MID) 283 *F*",
         "count": 1
       },
@@ -947,10 +927,6 @@
       },
       {
         "name": "Path to Exile (DCI) 24 *F*",
-        "count": 1
-      },
-      {
-        "name": "Pendelhaven (F08) 5 *F*",
         "count": 1
       },
       {
@@ -986,11 +962,19 @@
         "count": 1
       },
       {
-        "name": "Seed Spark (RAV) 30 *F*",
+        "name": "Seal of Cleansing (F05) 2 *F*",
+        "count": 1
+      },
+      {
+        "name": "Seal of Primordium (PLC) 153 *F*",
         "count": 1
       },
       {
         "name": "Selesnya Sanctuary (RAV) 281 *F*",
+        "count": 1
+      },
+      {
+        "name": "Serra's Sanctum (USG) 325",
         "count": 1
       },
       {
@@ -999,6 +983,14 @@
       },
       {
         "name": "Skullclamp (DST) 140 *F*",
+        "count": 1
+      },
+      {
+        "name": "Sol Ring (FBB) 274",
+        "count": 1
+      },
+      {
+        "name": "Soul Snare (MH2) 387 *F*",
         "count": 1
       },
       {
@@ -1026,6 +1018,10 @@
         "count": 1
       },
       {
+        "name": "Tamiyo's Safekeeping (NEO) 211 *F*",
+        "count": 1
+      },
+      {
         "name": "Tariff (WTH) 28",
         "count": 1
       },
@@ -1038,7 +1034,7 @@
         "count": 1
       },
       {
-        "name": "Three Visits (CMR) 261 *F*",
+        "name": "The One Ring (LTR) 451 *F*",
         "count": 1
       },
       {
@@ -1051,10 +1047,6 @@
       },
       {
         "name": "War Room (PIP) 1068 *F*",
-        "count": 1
-      },
-      {
-        "name": "White Sun's Twilight (ONE) 38 *F*",
         "count": 1
       },
       {
@@ -1072,9 +1064,26 @@
       {
         "name": "Wooded Foothills (MH3) 467",
         "count": 1
+      },
+      {
+        "name": "Yavimaya, Cradle of Growth (MH2) 261",
+        "count": 1
       }
     ],
-    "sideboard": []
+    "sideboard": [
+      {
+        "name": "Orim's Chant (MH3) 265",
+        "count": 1
+      },
+      {
+        "name": "Silence (M14) 35",
+        "count": 1
+      },
+      {
+        "name": "Teferi's Protection (2X2) 32",
+        "count": 1
+      }
+    ]
   },
   {
     "name": "🎞️ Ardenn, Intrepid Archaeologist // Esior, Wardwing Familiar (4)",
@@ -1107,15 +1116,15 @@
         "count": 1
       },
       {
+        "name": "Adagia, Windswept Bastion (EOE) 250 *F*",
+        "count": 1
+      },
+      {
         "name": "Adarkar Wastes (DMU) 243 *F*",
         "count": 1
       },
       {
         "name": "An Offer You Can't Refuse (SNC) 51 *F*",
-        "count": 1
-      },
-      {
-        "name": "Arcane Denial (ALL) 22a",
         "count": 1
       },
       {
@@ -1263,6 +1272,10 @@
         "count": 1
       },
       {
+        "name": "Mana Drain (LEG) 65",
+        "count": 1
+      },
+      {
         "name": "Mask of Memory (CMR) 324 *F*",
         "count": 1
       },
@@ -1336,10 +1349,6 @@
       },
       {
         "name": "Secret Invasion (MSH) 72 *F*",
-        "count": 1
-      },
-      {
-        "name": "Serra's Sanctum (USG) 325",
         "count": 1
       },
       {
